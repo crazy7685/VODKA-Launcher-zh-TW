@@ -52,7 +52,9 @@ jobs:
 
       - name: Check zh-TW coverage
         shell: pwsh
-        run: python ../scripts/check-missing-zh-tw.py
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python -X utf8 ../scripts/check-missing-zh-tw.py
 
       - name: Build Windows exe (no bundle)
         run: npx tauri build --no-bundle

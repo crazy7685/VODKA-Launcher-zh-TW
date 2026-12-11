@@ -23,6 +23,15 @@ import re
 import sys
 from pathlib import Path
 
+# Windows GitHub runner 的 Python 預設 stdout 是 cp1252，印中文會
+# UnicodeEncodeError 導致整個 workflow 失敗（2026-12-11 VODKA #1）。
+# 強制改成 UTF-8，印不出來的字元用 ? 取代也不會炸掉。
+try:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+except Exception:
+    pass
+
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "launcher" / "src"
 LOCALES = SRC / "locales"
