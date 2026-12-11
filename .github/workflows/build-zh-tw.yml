@@ -1,0 +1,77 @@
+# VODKA 啟動器繁體中文版 — 一鍵雲端建置
+#
+# 用途：不用在自己電腦裝 Git / Node / pnpm / Rust / Visual Studio，
+# 只要把這份原始碼推到 GitHub，跑這個 workflow，GitHub 雲端的 Windows
+# 電腦就會幫你編出中文版啟動器 exe。
+#
+# 觸發：Actions → Build zh-TW Windows exe → Run workflow（手動）
+# 產物：Artifacts → vodka-launcher-zh-tw-windows
+#       裡面有 VODKA-launcher-zh-TW.exe + SHA256SUMS.txt，保留 30 天。
+# 注意：這只是建置，不會公開發布 Release，也不會動到你電腦上的舊版。
+# 注意：不要用啟動器內建「檢查更新」——它指向官方英文 release，
+#       會把中文版蓋回英文版（見 README_ZH-TW.md「自動更新」一節）。
+name: Build zh-TW Windows exe
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows-zh-tw:
+    name: Build zh-TW Windows exe
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: launcher
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: launcher/pnpm-lock.yaml
+
+      - name: Setup Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install frontend dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Verify frontend build (zh-TW)
+        run: pnpm build
+
+      - name: Check zh-TW coverage
+        shell: pwsh
+        run: python ../scripts/check-missing-zh-tw.py
+
+      - name: Build Windows exe (no bundle)
+        run: npx tauri build --no-bundle
+
+      - name: Prepare artifact
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path ../release-assets | Out-Null
+          $exe = Get-ChildItem "src-tauri/target/release/*.exe" | Select-Object -First 1
+          if (-not $exe) { throw "No exe found in src-tauri/target/release" }
+          Copy-Item $exe.FullName "../release-assets/VODKA-launcher-zh-TW.exe"
+          $h = (Get-FileHash "../release-assets/VODKA-launcher-zh-TW.exe" -Algorithm SHA256).Hash.ToLower()
+          "$h  VODKA-launcher-zh-TW.exe" | Out-File -FilePath "../release-assets/SHA256SUMS.txt" -Encoding ascii
+
+      - name: Upload Windows exe artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: vodka-launcher-zh-tw-windows
+          path: |
+            release-assets/VODKA-launcher-zh-TW.exe
+            release-assets/SHA256SUMS.txt
+          retention-days: 30

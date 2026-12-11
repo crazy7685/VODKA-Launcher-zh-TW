@@ -1,0 +1,94 @@
+# VODKA 啟動器缺繁中翻譯清單
+
+- zh-TW 字典：928 條；繁中覆蓋 key 合計：947 條
+- t() 字面量 key 缺翻譯：0 個
+- controls.ts 定義字串缺翻譯：18 個
+
+## t() key 缺翻譯
+- （無）
+
+## controls.ts 定義字串缺翻譯
+- `Command recording threads (valid range: 5–8; runtime clamps outside this range).`
+- `DLSS uses NVIDIA Streamline (2×–4×); FSR works on any GPU (2×); XeSS runs at 2× on NVIDIA/AMD and 2×–4× on Intel Arc.`
+- `Español (España)`
+- `Español (Latinoamérica)`
+- `How far objects and grass are drawn. Below 100% cuts CPU draw calls in the city; changes apply live.`
+- `How many pedestrians spawn. Lower cuts CPU AI and draw load; changes apply live.`
+- `How many road and parked vehicles spawn. Lower cuts CPU simulation and draw load; changes apply live.`
+- `Inserts generated frames between rendered frames for smoother motion (FSR is 2×; XeSS is 2× on NVIDIA/AMD and up to 4× on Intel Arc).`
+- `Intel XeSS SR + FG`
+- `Optional MiB cap (LARP_KEPT_MIPS_MB) for keeping streamed texture mips resident in VRAM. Leave blank for Auto (128–512 MiB); 16–32 GB GPUs can raise this (e.g. 1024–2048) to reduce re-uploads.`
+- `Output display resolution. 16:10 sizes (2560×1600, 1920×1200, ...) turn on the bundled any-resolution patches (VI-Ultrawide) automatically; uw-options.ini is not used with them.`
+- `Português (Brasil)`
+- `Português (Portugal)`
+- `Render at a lower internal resolution and reconstruct cleanly with DLSS, FSR, or XeSS.`
+- `Series S`
+- `Series X`
+- `Texture Retention Cache Budget`
+- `Uses DXGI tearing presents for lowest latency and G-SYNC/FreeSync. Turn Off if you see a horizontal tear line on non-VRR or hybrid laptop displays.`
+
+## main.ts 顯示字串不在字典（未接／翻不到）
+- `') if (process?.active && process.kind === 'shaders') return esc(t('Prepare Shaders')) if (!ready) return t('Set up`
+- `('.actionbar [data-process="shaders"] span') if (shadersSpan) shadersSpan.textContent = t('Prepare Shaders') const drawerTitle = document.querySelector`
+- `('.rail-link.fluxer small') if (fluxerSub) fluxerSub.textContent = t('VODKA community') const kofiTitle = document.querySelector`
+- `('.rail-link.fluxer strong') if (fluxerTitle) fluxerTitle.textContent = t('Join Fluxer') const fluxerSub = document.querySelector`
+- `('.rail-link.kofi small') if (kofiSub) kofiSub.textContent = t('Buy me a Ko-fi') const updateLabel = document.querySelector`
+- `('.rail-link.kofi strong') if (kofiTitle) kofiTitle.textContent = t('Support VODKA') const kofiSub = document.querySelector`
+- `('advanced-disclosure')?.open search = target.value const caret = target.selectionStart drawSettingsTabContent() const nextInp = el`
+- `('open_logs') break case 'open-link': await invoke`
+- `() let process: ProcessStatus | undefined let starting = false let stopping = false let runtimeBusy = false let runtimeLoading = false let runtimeProgress: RuntimeProgress | undefined let updateInfo: UpdateInfo | undefined let updateChecking = false let updateInstalling = false let updateProgress: UpdateProgress | undefined let updateDismissed = false let packages: Package[] = [] let runtimesChecked = false let runtimeRequest = 0 let settingsRequest = 0 let configQueue: Promise`
+- `(may ask for admin rights).`
+- `) is set to`
+- `0 ? formatBytes(p.bytes) : '' banner.innerHTML = ``
+- `0 || untestedOpen sections += ``
+- `= 0 && idx`
+- `= 0x60 && code`
+- `= 0x70 && code`
+- `= Promise.resolve() let settingsQueue: Promise`
+- `Applies NVIDIA driver profile tweaks via`
+- `Built-in`
+- `Classic`
+- `Ctrl`
+- `Download verified Intel XeSS SR + Frame Gen + XeLL DLLs in one click.`
+- `Enable`
+- `Esc`
+- `FSR 2× Frame Generation`
+- `FSR Quality`
+- `GTA VI`
+- `In-game preset: Classic.`
+- `Install XeSS`
+- `Install the`
+- `Intel XeSS 3.0.2 Runtime Required`
+- `MFG-Unlocker v1.7.3`
+- `Make sure GTA VI's in-game controller scheme (`
+- `Native DLSS Frame Gen (RTX 20/30/40/50):`
+- `Pause → Settings → Controls`
+- `Recommended Setup:`
+- `Shift`
+- `Space`
+- `VODKA`
+- `VODKA by skuza`
+- `[c, formatChoiceLabel(c)] as [string, string]), ] return ``
+- `[def.key, def])) await Promise.all([ listen`
+- `` : '' host.innerHTML = ``
+- `` : '' return ``
+- `` if (status === 'Downloading') return ``
+- `` if (status === 'Installed') return ``
+- `` return ``
+- `advancedGroup(def) === group && matches('untested engine graphics', group, def.key, def.label, def.description, ...def.choices), ) if (!defs.length) return '' untestedCount += defs.length return ``
+- `and`
+- `by skuza`
+- `c.admin) const list = setupChecks.length ? setupChecks.map(renderSetupRow).join('') : ``
+- `crouches,`
+- `f.key === key)! const val = config.paths[key] const st = pathStates[key] const dotCls = st.state === 'ok' ? 'ok' : st.state === 'optional' ? 'hollow' : 'warn' const stateCls = st.state === 'ok' ? 'ok' : st.state === 'optional' ? '' : 'warn' const clearBtn = field.optional && val ? ``
+- `for smooth 60+ FPS on AMD and Intel GPUs.`
+- `fps`
+- `invoke`
+- `ms`
+- `pkg.id === 'xess' && pkg.status === 'Missing') if (!missing) return '' const unavailable = !config.paths.larpExe const disabled = unavailable || runtimeBusy || isBusyProcess() || updateInstalling return ``
+- `runtime to use this setting.`
+- `so`
+- `sprints,`
+- `t.key === key)! const val = resolved[key] return ``
+- `unlocks NVIDIA Streamline DLSS Frame Generation (2×–4×) + Reflex with far cleaner image quality than FSR Frame Gen.`
+- `vodka nvprofile`
